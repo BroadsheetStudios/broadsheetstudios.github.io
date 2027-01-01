@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  --paper: #fcf8ef;
+  --ink: #29231f;
+  --faint: #d7cebe;
+  --rust: #99391e;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
+a:hover { color: var(--rust) }
+a:focus-visible { outline: 3px solid #00647d; outline-offset: 3px }
+img { display:block; max-width:100% }
+.wrap { width: min(94%, 1152px); margin-inline:auto }
+.skip { position:absolute; top:-10rem; left:1rem; padding:.75rem; background:white; z-index:5 }
+.skip:focus { top:1rem }
+header, footer, nav, .brand, .folio, .card-top, .card-bottom { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+header { padding: 17px 0 15px; border-bottom: 4px double var(--ink) }
+.brand,nav a,.channel { text-decoration:none }
+.brand { font: bold 1.28rem var(--serif); gap:10px; white-space:nowrap }
+.brand img { width:42px; height:42px; border-radius:50%; border:1px solid var(--faint) }
+nav { font-size:.88rem; font-weight:550; gap:clamp(15px,3vw,38px) }
+nav a[aria-current] { text-decoration:underline }
+.hero { position:relative; margin:18px 0 0; aspect-ratio:1.96; overflow:hidden; background:#f5ecdd; border:1px solid #a79881 }
+.hero img { position:absolute; width:100%; height:100%; object-fit:cover; object-position:50% 35%; opacity:0 }
+.hero img:first-child { opacity:1 }
+@media (prefers-reduced-motion:no-preference) { .hero img {transition: opacity .25s} }
+.folio,.kicker,.card-top { font:bold .72rem/1.4 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.14em }
+.folio { padding:20px 0 12px; margin:0 }
+.folio:after { content:""; height:1px; background: var(--ink); flex:1 }
+.channels { display:grid; grid-template-columns: repeat(4,1fr); gap:12px }
+.channel { border:1px solid var(--faint); border-top:4px solid var(--edition); padding:15px 19px 18px; background:#fffdf7; color:var(--ink) }
+.channel:hover,.channel:focus-visible { background:var(--edition); color:white; border-color:var(--edition) }
+.card-top { color:var(--edition) }
+.channel:hover .card-top,.channel:focus-visible .card-top { color:inherit }
+.card-top span { font-size:1.15rem; line-height:1 }
+.card-bottom { margin-top:12px; font: bold clamp(1.45rem,2.4vw,2rem)/1.55 var(--serif) }
+.card-bottom small { font:500 .8rem system-ui; opacity:.87 }
+.en { --edition:#283153 } .kn { --edition:#a6132c } .hi { --edition:#a44113 } .bn { --edition:#12594b }
+body:has(.kn:is(:hover,:focus-visible)) .hero .kn,
+body:has(.hi:is(:hover,:focus-visible)) .hero .hi,
+body:has(.bn:is(:hover,:focus-visible)) .hero .bn { opacity:1 }
+.story { display:grid; grid-template-columns:1fr 1.12fr; gap:7%; padding:clamp(38px,6vw,80px) 2%; margin-top:24px; border-top:1px solid var(--ink) }
+.story+.story { margin:0 }
+.kicker { margin:0 0 15px; color:var(--rust) }
+h1,h2 { font-family:var(--serif); line-height:1.07; letter-spacing:-.032em; text-wrap:balance; margin:0 }
+h1,.story h2 { font-size:clamp(2rem,4vw,3.55rem) }
+.story p:not(.kicker),article p { margin:0 0 1em; max-width:66ch; font-size:1.05rem; line-height:1.75 }
+.story p:last-child { margin-bottom:0 }
+.copy a,article a { color:var(--rust); font-weight:600 }
+article { max-width:740px; margin:clamp(40px,7vw,98px) auto }
+article h1 { margin-bottom:25px }
+article h2 { font-size:1.75rem; margin:1.4em 0 .45em }
+footer { border-top:4px double; padding:24px 0 34px; font-size:.85rem; flex-wrap:wrap }
+footer nav { font-weight:400; flex-wrap:wrap }
+footer nav a { text-decoration:underline }
+@media(max-width:900px){
+ .channels { grid-template-columns:repeat(2,1fr) }
+ .story { gap:5% }
+}
+@media(max-width:680px){
+ .wrap { width:91% }
+ header { flex-direction:column; gap:10px; padding:12px 0 }
+ header nav { width:100%; gap:8px; justify-content:space-evenly; font-size:.82rem }
+ .hero { aspect-ratio:1.44; margin-top:12px }
+ .hero img { object-position:center }
+ .channels { gap:9px }
+ .channel { padding:11px 12px }
+ .card-top { font-size:.62rem; letter-spacing:.09em }
+ .card-bottom { gap:0; align-items:start; flex-direction:column; margin-top:7px; font-size:1.45rem }
+ .card-bottom small { font-size:.74rem; min-height:1em }
+ .folio { font-size:.64rem; padding:16px 0 10px }
+ .story { display:block; padding:32px 0 }
+ .story .copy { margin-top:20px }
+ article p,.story p:not(.kicker) { font-size:1rem }
+ footer { gap:12px; flex-direction:column; align-items:start }
+}
